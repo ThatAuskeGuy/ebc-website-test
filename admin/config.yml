@@ -1,0 +1,55 @@
+# ── Decap CMS Configuration ───────────────────────────────────────────────────
+# Docs: https://decapcms.org/docs/
+
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_REPO_NAME    # ← CHANGE THIS
+  branch: main
+  auth_type: pkce
+  app_id: YOUR_GITHUB_OAUTH_APP_CLIENT_ID       # ← CHANGE THIS (see README)
+
+# Where uploaded images go in the repo
+media_folder: content/images
+# How those images are referenced in the published site
+public_folder: /images
+
+# ── Collections ───────────────────────────────────────────────────────────────
+collections:
+  - name: notes
+    label: "Pastor's Notes"
+    label_singular: "Note"
+    folder: content/notes
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    editor:
+      preview: true
+    fields:
+      - label: Title
+        name: title
+        widget: string
+        hint: "The title of this note — shown on the website"
+
+      - label: Date
+        name: date
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        hint: "Publication date"
+
+      - label: Status
+        name: status
+        widget: select
+        options:
+          - { label: "Published", value: "published" }
+          - { label: "Draft", value: "draft" }
+        default: "published"
+
+      - label: Body
+        name: body
+        widget: markdown
+        hint: "Write your note here. Use the toolbar for formatting."
+
+      - label: Category
+        name: category
+        widget: hidden
+        default: notes
