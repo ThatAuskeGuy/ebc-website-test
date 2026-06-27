@@ -1,0 +1,10 @@
+output/
+__pycache__/
+*.py[cod]
+.pelican.cache*
+*.egg-info/
+.venv/
+venv/
+env/
+.DS_Store
+Thumbs.db

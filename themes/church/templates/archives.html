@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}All Pastor's Notes — {{ SITENAME }}{% endblock %}
+
+{% block content %}
+
+  <div class="page-hero">
+    <span class="page-eyebrow">{{ SITENAME }}</span>
+    <h1>Notes from the Pastor</h1>
+  </div>
+
+  <div class="archive-list">
+    {% if dates %}
+      {% for article in dates %}
+      <article class="archive-item">
+        <span class="note-date">{{ article.date.strftime('%B %d, %Y') }}</span>
+        <h2><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+        <p>{{ article.summary | striptags | truncate(220) }}</p>
+        <a href="{{ SITEURL }}/{{ article.url }}" class="read-more">Continue reading →</a>
+      </article>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--text-lt);padding:2rem 0;">No notes posted yet. Check back soon.</p>
+    {% endif %}
+  </div>
+
+{% endblock %}

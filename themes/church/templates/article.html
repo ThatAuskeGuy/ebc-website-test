@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.summary | striptags | truncate(160) }}{% endblock %}
+
+{% block content %}
+
+  <div class="page-hero">
+    <span class="page-eyebrow">Notes from the Pastor</span>
+    <h1>{{ article.title }}</h1>
+  </div>
+
+  <div class="page-body">
+    <p style="font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;">
+      {{ article.date.strftime('%B %d, %Y') }}
+    </p>
+
+    <div class="rule"><span class="rule-cross">✝</span></div>
+
+    {{ article.content }}
+
+    <div class="rule"><span class="rule-cross">✝</span></div>
+
+    <p style="margin-top:2rem;">
+      <a href="{{ SITEURL }}/notes/" style="font-size:0.82rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">← All Pastor's Notes</a>
+    </p>
+  </div>
+
+{% endblock %}

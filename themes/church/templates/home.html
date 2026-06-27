@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}{{ SITENAME }} — {{ CHURCH_TAGLINE }}{% endblock %}
+
+{% block content %}
+
+  <!-- ── Hero ──────────────────────────────────────────────────── -->
+  <section class="hero">
+    <p class="hero-eyebrow">Welcome to</p>
+    <h1>{{ SITENAME }}</h1>
+    <p class="hero-tagline">{{ CHURCH_TAGLINE }}</p>
+    <div class="hero-cta">
+      <a href="{{ SITEURL }}/about.html" class="btn btn-primary">About Our Church</a>
+      <a href="{{ SITEURL }}/ministries.html" class="btn btn-outline">Our Ministries</a>
+    </div>
+  </section>
+
+  <!-- ── Welcome & Service Times ───────────────────────────────── -->
+  <section class="welcome-strip">
+    <div class="welcome-strip-inner">
+      <div class="welcome-text">
+        <h2>You Are Welcome Here</h2>
+        <div class="rule"><span class="rule-cross">✝</span></div>
+        <p>
+          Whether you're visiting for the first time or have been part of our
+          family for years, we're glad you're here. Our doors are open to all
+          who seek fellowship, faith, and the love of Christ.
+        </p>
+        <p>
+          <a href="{{ SITEURL }}/about.html">Learn more about who we are →</a>
+        </p>
+      </div>
+      <div class="service-info">
+        <h3>✝ &nbsp;Worship With Us</h3>
+        <div class="service-item">
+          <span class="service-label">Sunday Morning</span>
+          <span class="service-time">10:30 AM</span>
+        </div>
+        <div class="service-item">
+          <span class="service-label">Sunday Evening</span>
+          <span class="service-time">6:00 PM</span>
+        </div>
+        <div class="service-item">
+          <span class="service-label">Wed. Bible Study</span>
+          <span class="service-time">7:00 PM</span>
+        </div>
+        <div class="service-item">
+          <span class="service-label">123 Church Street</span>
+          <span class="service-time">Your City, TX</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Quick Links ────────────────────────────────────────────── -->
+  <section class="quick-links">
+    <div class="section-header">
+      <span class="section-eyebrow">Explore</span>
+      <h2>Get to Know Us</h2>
+    </div>
+    <div class="cards">
+      <a href="{{ SITEURL }}/about.html" class="card">
+        <span class="card-icon">🏛️</span>
+        <h3>About Us</h3>
+        <p>Our history, beliefs, and what it means to be part of our community.</p>
+      </a>
+      <a href="{{ SITEURL }}/pastor.html" class="card">
+        <span class="card-icon">📖</span>
+        <h3>Our Pastor</h3>
+        <p>Meet the shepherd of our congregation and learn about his calling.</p>
+      </a>
+      <a href="{{ SITEURL }}/mission.html" class="card">
+        <span class="card-icon">✝️</span>
+        <h3>Our Mission</h3>
+        <p>The vision and values that guide everything we do as a church family.</p>
+      </a>
+      <a href="{{ SITEURL }}/ministries.html" class="card">
+        <span class="card-icon">🤝</span>
+        <h3>Ministries</h3>
+        <p>Ways to connect, serve, and grow together in faith and community.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Latest Pastor's Notes ─────────────────────────────────── -->
+  {% if articles %}
+  <section class="latest-notes">
+    <div class="latest-notes-inner">
+      <div class="section-header">
+        <span class="section-eyebrow" style="color: var(--gold-lt);">From the Pulpit</span>
+        <h2>Latest Notes from the Pastor</h2>
+      </div>
+      {% for article in articles[:3] %}
+      <a href="{{ SITEURL }}/{{ article.url }}" class="note-preview">
+        <span class="note-date">{{ article.date.strftime('%B %d, %Y') }}</span>
+        <span class="note-title">{{ article.title }}</span>
+      </a>
+      {% endfor %}
+      <a href="{{ SITEURL }}/notes/" class="notes-all-link">Read all pastor's notes →</a>
+    </div>
+  </section>
+  {% endif %}
+
+{% endblock %}

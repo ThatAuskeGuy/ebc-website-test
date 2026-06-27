@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ SITENAME }} — {{ CHURCH_TAGLINE }}{% endblock %}">
+  <link rel="stylesheet" href="{{ SITEURL }}/theme/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✝</text></svg>">
+</head>
+<body>
+
+  <!-- ── Header / Nav ─────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="{{ SITEURL }}/" class="site-brand">
+        <span class="brand-name">{{ SITENAME }}</span>
+        <span class="brand-tagline">{{ CHURCH_TAGLINE }}</span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" onclick="this.classList.toggle('open'); document.querySelector('.site-nav').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          {% for label, url in MENUITEMS %}
+          <li>
+            <a href="{{ SITEURL }}{{ url }}"
+               {% if request and request.path == url %}class="active"{% endif %}>
+              {{ label }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Page Content ──────────────────────────────────────────── -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ── Footer ────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>{{ SITENAME }}</h4>
+        <p>{{ CHURCH_TAGLINE }}<br>
+        A congregation rooted in the grace of God<br>and service to our community.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Service Times</h4>
+        <address>
+          Sunday Morning Worship — 10:30 AM<br>
+          Sunday Evening — 6:00 PM<br>
+          Wednesday Bible Study — 7:00 PM
+        </address>
+      </div>
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <address>
+          123 Church Street<br>
+          Your City, TX 75000<br><br>
+          <a href="tel:+15551234567">(555) 123-4567</a><br>
+          <a href="mailto:info@yourchurch.org">info@yourchurch.org</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{ NOW.year }} {{ SITENAME }}. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
